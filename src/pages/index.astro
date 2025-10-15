@@ -9,5 +9,5 @@ import Podcasts from '../components/Podcasts.astro';
 
 <Layout>
 	<Counter client:load />
-	<Podcasts server:defer />
+	<Podcasts count={5} server:defer />
 </Layout>
