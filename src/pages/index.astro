@@ -2,12 +2,14 @@
 import Layout from '../layouts/Layout.astro';
 import Counter from '../components/Counter.tsx';
 import Podcasts from '../components/Podcasts.astro';
+import EpisodesGrid from '../components/EpisodesGrid';
 
 // Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
 // Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
+	<EpisodesGrid client:load />
 	<Counter client:load />
 	<Podcasts count={10} server:defer >
 		<div slot='fallback'>Loading episodes...</div>
