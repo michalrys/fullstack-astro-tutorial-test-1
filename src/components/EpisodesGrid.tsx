@@ -52,7 +52,7 @@ export default function EpisodesGrid({ count }: EpisodesGridProps) {
       {episodes.map((episode) => (
         <a
           key={episode.id}
-          href={episode.link}
+          href={`/episode/${episode.id}`}
           target="_blank"
           rel="noopener noreferrer"
           className="block bg-white rounded-lg shadow hover:shadow-lg hover:bg-blue-50 transition p-6"

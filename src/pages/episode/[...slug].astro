@@ -1,0 +1,34 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export const prerender = true;
+
+export async function getStaticPaths() {
+    const episodes = await getCollection("episodes");
+
+    return episodes.map((episode) => ({
+        params: { slug: episode.data.id },
+        props: { episode: episode.data },
+    }));
+}
+
+const { episode } = Astro.props;
+---
+<Layout title={episode.title}>
+  <main class="flex justify-center items-center min-h-[60vh] bg-blue-50 py-12">
+    <article class="bg-white rounded-xl shadow-lg p-8 max-w-xl w-full border border-blue-100">
+      <h1 class="text-3xl font-bold mb-6 text-blue-900">{episode.title}</h1>
+      <a 
+        href={episode.link} 
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-block px-6 py-3 bg-blue-600 text-white font-semibold rounded hover:bg-blue-700 transition shadow"
+      >
+        Listen to this episode
+      </a>
+    </article>
+  </main>
+</Layout>
+
+
