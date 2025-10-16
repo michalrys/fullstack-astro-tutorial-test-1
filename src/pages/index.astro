@@ -9,7 +9,7 @@ import EpisodesGrid from '../components/EpisodesGrid';
 ---
 
 <Layout>
-	<EpisodesGrid client:load />
+	<EpisodesGrid count={6} client:load />
 	<Counter client:load />
 	<Podcasts count={10} server:defer >
 		<div slot='fallback'>Loading episodes...</div>

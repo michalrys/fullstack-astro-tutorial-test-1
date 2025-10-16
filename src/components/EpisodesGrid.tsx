@@ -6,13 +6,17 @@ type Episode = {
   link: string;
 };
 
-export default function EpisodesGrid() {
+type EpisodesGridProps = {
+  count?: number;
+};
+
+export default function EpisodesGrid({ count }: EpisodesGridProps) {
   const [episodes, setEpisodes] = React.useState<Episode[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    fetch("/api/episodes")
+    fetch(`/api/episodes?count=${count}`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch episodes");
         return res.json();
