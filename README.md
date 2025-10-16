@@ -1,3 +1,5 @@
+Done based on: https://www.youtube.com/watch?v=knjzEcgcRT0
+
 # Astro Starter Kit: Basics
 
 ```sh
